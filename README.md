@@ -1,5 +1,8 @@
 A finite-state morphological analyser/generator for **Dungan** (хуэйзў йүян, 回族語言) [ISO 639-3: `dng`], a Sinitic (Central Plains Mandarin) language of Central Asia written in the **Cyrillic** alphabet. Built with HFST (lexc + twol + composition), the standard open finite-state morphology toolchain.
 
+- [arXiv v1](https://github.com/dungannlp/dungan-fst/tree/arxiv-v1) — version used in the original preprint.
+- [EACL 2027 Findings](https://github.com/dungannlp/dungan-fst/tree/eacl-2027) — version used in the camera-ready paper.
+
 To our knowledge this is the first finite-state morphology for any Sinitic language written in Cyrillic. (No such analyser exists in the major open minority-language FST collections — Apertium and GiellaLT — where Dungan appears only as a *hypothetical* teaching example.)
 
 ## Two dialects, one shared core
