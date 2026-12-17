@@ -57,11 +57,12 @@ def main():
         total_analyses+=len(outs)
         # exact match
         if gold_a in outs: exact+=1
-        # tone-insensitive recall
-        if any(strip_tone(o)==strip_tone(gold_a) for o in outs):
+        # Count every nonmatching reading, even when the gold reading is absent.
+        target = strip_tone(gold_a)
+        matches = sum(strip_tone(o) == target for o in outs)
+        over += len(outs) - matches
+        if matches:
             recall+=1
-            # over-generation = readings whose tone-stripped form differs from gold
-            over += sum(1 for o in outs if strip_tone(o)!=strip_tone(gold_a))
         else:
             misses.append((tok,gold_a,outs))
     print(f"[{dialect}] precision evaluation on {n} hand-annotated tokens")

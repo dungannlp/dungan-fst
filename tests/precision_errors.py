@@ -63,10 +63,10 @@ def load_gold(path):
 def main():
     gold = load_gold(os.path.join(HERE, "gold-precision.txt"))
     wrong = []
+    total = 0
     for tok, g in gold:
         outs = analyze(tok)
-        if not any(strip(o) == strip(g) for o in outs):
-            continue                      # not recognized at all; recall error
+        total += len(outs)
         for o in outs:
             if strip(o) == strip(g):
                 continue
@@ -81,8 +81,7 @@ def main():
             wrong.append((tok, g, o, kind))
 
     c = collections.Counter(k for _, _, _, k in wrong)
-    print(f"[{dia}] wrong readings: {len(wrong)} of "
-          f"{sum(len(analyze(t)) for t, _ in gold)} returned\n")
+    print(f"[{dia}] wrong readings: {len(wrong)} of {total} returned\n")
     for k, v in c.most_common():
         print(f"  {k:18s} {v}")
     if verbose:
